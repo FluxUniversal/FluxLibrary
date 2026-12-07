@@ -2,7 +2,7 @@
 
 Load the library using loadstring and HttpGet. Ensure your script executor supports HTTP requests.
 
-local FluxUI = loadstring(game:HttpGet("YOUR_GITHUB_RAW_LINK_HERE"))()
+local FluxUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/FluxUniversal/FluxLibrary/refs/heads/main/library.lua"))()
 
 
 
