@@ -1,0 +1,157 @@
+1. How to load the library
+
+Load the library using loadstring and HttpGet. Ensure your script executor supports HTTP requests.
+
+local FluxUI = loadstring(game:HttpGet("YOUR_GITHUB_RAW_LINK_HERE"))()
+
+
+
+
+
+
+2. How to create the main UI
+
+Create the main UI window. You can customize the title, 
+the keybind to open/close it, and the default theme.
+
+local Window = FluxUI:CreateWindow({
+    Name           = "My Script Hub",
+    ToggleKey      = Enum.KeyCode.RightControl, -- Key to open/close
+    Theme          = "Amethyst",                 -- Amethyst, Midnight, Cherry, Mono
+    ShowProfileHud = true,                       -- Show the top bar with avatar/stats
+})
+
+
+
+
+
+
+3. How to create tabs
+
+Create a tab to hold your elements. You can add icons 
+using Roblox image asset IDs.
+
+local MainTab = Window:CreateTab({ 
+    Name = "Main", 
+    Icon = "rbxassetid://117259180607823" <-- Put icon ID here
+})
+
+
+
+
+
+
+4. How to add elements
+
+Use the MainTab variable to add elements. Here are all 
+the available elements:
+
+-- Sections
+MainTab:CreateSection("Combat Settings")
+
+-- Labels
+MainTab:CreateLabel("Welcome to the script!")
+
+-- Paragraphs
+MainTab:CreateParagraph({
+    Title = "Info",
+    Content = "This text will automatically wrap and grow to fit."
+})
+
+-- Buttons
+MainTab:CreateButton({
+    Name = "Click Me",
+    Callback = function()
+        Window:Notify("Clicked", "You pressed the button!", 3)
+    end
+})
+
+-- Toggles
+MainTab:CreateToggle({
+    Name = "Enable Feature",
+    Default = false,
+    ConfigKey = "FeatureEnabled",
+    Callback = function(state)
+        print("Feature is now:", state)
+    end
+})
+
+-- Sliders
+MainTab:CreateSlider({
+    Name = "WalkSpeed",
+    Min = 16,
+    Max = 200,
+    Default = 16,
+    Increment = 1,
+    Suffix = "spd",
+    ConfigKey = "WalkSpeed",
+    Callback = function(value)
+        print("Speed set to:", value)
+    end
+})
+
+-- TextBox
+MainTab:CreateInput({
+    Name = "Webhook URL",
+    Placeholder = "https://discord.com/...",
+    ConfigKey = "WebhookURL",
+    Callback = function(text)
+        print("Webhook set to:", text)
+    end
+})
+
+-- List
+MainTab:CreateDropdown({
+    Name = "Select Mode",
+    Options = { "Legit", "Rage", "Silent" },
+    Default = "Legit",
+    ConfigKey = "AimMode",
+    Callback = function(option)
+        print("Mode changed to:", option)
+    end
+})
+
+-- Keybinds
+MainTab:CreateKeybind({
+    Name = "Aim Key",
+    Default = Enum.KeyCode.Q,
+    ConfigKey = "AimKeybind",
+    OnPressed = function()
+        print("Aim key held down")
+    end,
+    OnReleased = function()
+        print("Aim key released")
+    end
+})
+
+
+
+
+
+
+5. Utility
+
+-- Notifications
+Window:Notify("Title", "This is a notification message.", 3)
+
+-- Change Theme
+FluxUI:SetTheme("Midnight")
+
+-- Get/Set Custom Colors (Hex)
+FluxUI:SetColor("ESPColor", "#FF0000")
+local color = FluxUI:GetColor("ESPColor")
+
+-- Destroy the UI and clean up connections
+Window:Destroy()
+-- Or use FluxUI:Destroy() to wipe everything
+
+
+
+
+
+
+6. Configuration
+
+If you provide a "ConfigKey" to a Toggle, Slider, Input, Dropdown, or Keybind, the library will automatically save the user's selection to their executor's workspace folder (FluxUI/config.json).
+
+Next time they run the script, it will automatically load their saved settings.
