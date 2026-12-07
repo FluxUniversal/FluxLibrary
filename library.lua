@@ -1,4 +1,3 @@
--- This script was generated using MoonVeil 2.1.1 [https://moonveil.cc]
 local fT={}
 fT.__index=fT
 local VD=game:GetService"Players"
