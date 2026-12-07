@@ -1179,10 +1179,6 @@ function FluxUI:CreateWindow(opts)
         if isOpen then closePanel() else openPanel() end
     end
 
-    local function popupRootFor(tab)
-        return popupHolder
-    end
-
     local function buildPopup()
         local root = create("ScrollingFrame", {
             Name = "Popup", Size = UDim2.fromScale(1, 1),
